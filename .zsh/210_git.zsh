@@ -532,3 +532,15 @@ _gwco_autocomplete() {
   _describe 'branches' branches
 }
 compdef _gwco_autocomplete gwco
+
+# homebrew's _git_checkout always appends files under zsh (it checks COMPREPLY, which the zsh wrapper never fills).
+# Covers `gco` too: zsh completes the alias as `git checkout`.
+_git_checkout_branches() {
+  local dd=${words[(I)--]}
+  if [[ $words[2] == checkout && $words[CURRENT] != -* ]] && (( dd < 3 || dd >= CURRENT )); then
+    _gwco_autocomplete
+  else
+    _git "$@"
+  fi
+}
+compdef _git_checkout_branches git
